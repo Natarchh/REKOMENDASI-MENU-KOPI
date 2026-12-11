@@ -1,6 +1,6 @@
 """Melatih MLP (PyTorch) untuk rekomendasi menu kopi dan menyimpan model_kopi.pth.
 Jalankan: python train.py   (atau salin tiap blok ke sel Google Colab)"""
-import json, numpy as np, pandas as pd, torch, torch.nn as nn
+import json, os, numpy as np, pandas as pd, torch, torch.nn as nn
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder, StandardScaler, LabelEncoder
 from sklearn.compose import ColumnTransformer
@@ -53,6 +53,8 @@ metrics = {"baseline": round(float(baseline), 3), "akurasi_uji": round(float(acc
 print(metrics)
 
 # 5. Simpan model (.pth) beserta preprocessing agar aplikasi memakai transformasi yang sama
+import os
+os.makedirs("model", exist_ok=True)   # buat folder bila belum ada (mis. setelah clone dari GitHub)
 cats = {c: list(prep.named_transformers_["cat"].categories_[i]) for i, c in enumerate(CAT)}
 torch.save({"state_dict": model.state_dict(), "n_in": int(Xtr.shape[1]), "classes": MENU, "cats": cats,
             "num_mean": prep.named_transformers_["num"].mean_.tolist(), "num_scale": prep.named_transformers_["num"].scale_.tolist(),

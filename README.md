@@ -1,13 +1,18 @@
 # Rekomendasi Menu Kopi (Tugas Besar Machine Learning, Part 3)
 
 Aplikasi web (Streamlit) yang memakai model MLP PyTorch (`model/model_kopi.pth`) untuk merekomendasikan
-tiga menu kopi berdasarkan jam, hari, bulan, dan jenis pembayaran. Lanjutan dari Part 2 (Coffee Sales Dataset, Kaggle).
+tiga menu kopi berdasarkan jam, hari, dan bulan pemesanan. Lanjutan dari Part 2 (Coffee Sales Dataset, Kaggle).
 
 ## Jalankan
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+## Fitur aplikasi
+- Rekomendasi Top-3 menu beserta peluangnya, deskripsi singkat tiap menu, dan grafik peluang 8 menu.
+- Tab "Tentang model": akurasi, Top-3 accuracy, F1 macro, dan batas kemampuan model.
+- Jika `model/model_kopi.pth` belum ada, aplikasi menampilkan pesan jelas dan tombol untuk melatih model dari `data/Coffe_sales.csv`.
 
 ## Struktur
 | File | Fungsi |
